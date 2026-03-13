@@ -1,0 +1,16 @@
+base:
+  project: student-placement-mlops
+  random_state: 42
+  target_col: placement
+
+data:
+  raw_data_path: data/placement_data.csv
+  processed_data_path: data/processed_data.csv
+  train_path: data/train.csv
+  test_path: data/test.csv
+  test_size: 0.2
+
+train:
+  model_path: models/model.joblib
+  n_estimators: 100
+  max_depth: 5

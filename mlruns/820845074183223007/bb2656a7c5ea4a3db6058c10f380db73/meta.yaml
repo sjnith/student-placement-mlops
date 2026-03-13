@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/User/Desktop/MLOPS/student-placement-mlops/mlruns/820845074183223007/bb2656a7c5ea4a3db6058c10f380db73/artifacts
+end_time: 1773420629464
+entry_point_name: ''
+experiment_id: '820845074183223007'
+lifecycle_stage: active
+run_id: bb2656a7c5ea4a3db6058c10f380db73
+run_name: selective-sheep-526
+run_uuid: bb2656a7c5ea4a3db6058c10f380db73
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1773420607602
+status: 3
+tags: []
+user_id: User

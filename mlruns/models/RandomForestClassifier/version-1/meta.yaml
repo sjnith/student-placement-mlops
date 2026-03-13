@@ -1,0 +1,14 @@
+aliases: []
+creation_timestamp: 1773420629431
+current_stage: None
+description: null
+last_updated_timestamp: 1773420629431
+name: RandomForestClassifier
+run_id: bb2656a7c5ea4a3db6058c10f380db73
+run_link: null
+source: file:///C:/Users/User/Desktop/MLOPS/student-placement-mlops/mlruns/820845074183223007/bb2656a7c5ea4a3db6058c10f380db73/artifacts/model
+status: READY
+status_message: null
+storage_location: file:///C:/Users/User/Desktop/MLOPS/student-placement-mlops/mlruns/820845074183223007/bb2656a7c5ea4a3db6058c10f380db73/artifacts/model
+user_id: null
+version: 1

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# ML/Data (DVC managed files should be ignored if they are large, 
+# but dvc add already handles some of this. Adding explicitly just in case)
+data/*.csv
+!data/placement_data.csv.dvc
+models/*.joblib
+!models/.gitkeep
+
+# MLflow
+mlruns/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

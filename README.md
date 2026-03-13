@@ -1,71 +1,56 @@
-# Student Placement Prediction System with MLOps
+# 🎓 Student Placement Prediction System (End-to-End MLOps)
 
-This is an end-to-end Machine Learning Operations (MLOps) project that predicts whether a student will get placed based on their academic and skill features.
+[![MLOps CI/CD Pipeline](https://github.com/<your-username>/student-placement-mlops/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/<your-username>/student-placement-mlops/actions)
 
-## Project Architecture
+This is a comprehensive, production-grade MLOps project that predicts whether a student will get placed based on academic performance and skill sets. It demonstrates a complete lifecycle from data ingestion to containerized deployment.
 
-This project demonstrates a complete MLOps workflow utilizing the following tools:
-* **MLflow**: Experiment tracking and model registry.
-* **DVC**: Dataset versioning (connected to Dagshub).
-* **FastAPI**: REST API for model serving.
-* **Streamlit**: Web User Interface.
-* **Docker / Docker Compose**: Containerization.
-* **GitHub Actions**: CI/CD pipeline automation.
-* **Railway**: Cloud Deployment target.
+## 🏗️ Project Architecture
 
-## Directory Structure
+*   **Data Layer**: Synthetic dataset generation and versioning with **DVC**.
+*   **Pipeline Layer**: Modular scripts for ingestion, preprocessing, feature engineering, and training.
+*   **Tracking Layer**: Experiment management and model registry using **MLflow**.
+*   **Serving Layer**: High-performance REST API built with **FastAPI**.
+*   **UI Layer**: User-friendly dashboard for predictions using **Streamlit**.
+*   **DevOps Layer**: **Docker** for containerization and **GitHub Actions** for CI/CD.
+
+## 📁 Repository Structure
 
 ```text
 student-placement-mlops/
-├── data/                    # Contains raw and processed CSV data (tracked by DVC)
-├── notebooks/               # Jupyter notebooks for EDA and experimentation
-├── src/                     # Source code for the ML pipeline
-│   ├── data_ingestion.py    # Loads the raw dataset
-│   ├── data_preprocessing.py # Handles missing values and data splits
-│   ├── feature_engineering.py# Applies scaling/transformations
-│   ├── train_model.py       # Trains RandomForest and logs to MLflow
-│   ├── evaluate_model.py    # Evaluates the model and logs metrics
-├── app/                     # Serving and UI applications
-│   ├── fastapi_app.py       # Exposes the /predict API endpoint
-│   ├── streamlit_app.py     # Provides the user-friendly interface
-├── models/                  # Local storage for serialized models (.joblib)
-├── mlruns/                  # MLflow tracking directory (if local)
-├── .github/workflows/       # GitHub Actions YAML files
-├── dvc.yaml                 # DVC pipeline configuration (optional, currently using standard DVC tracking)
-├── params.yaml              # Configuration parameters for model and data
-├── requirements.txt         # Python dependencies
-├── Dockerfile               # Instructions to build the Docker image
-├── docker-compose.yml       # Docker Compose setup
-├── start.sh                 # Entry script for the Docker container
-└── README.md                # This documentation file
+├── .github/workflows/       # CI/CD pipeline definitions
+├── app/                     # Serving logic (FastAPI & Streamlit)
+├── data/                    # Data storage (Tracked by DVC)
+├── src/                     # ML pipeline source code
+├── models/                  # Trained model artifacts
+├── params.yaml              # Global configuration parameters
+├── requirements.txt         # Project dependencies
+├── Dockerfile               # Container definition
+├── docker-compose.yml       # Multi-container orchestration
+└── README.md                # Documentation
 ```
 
-## Step-by-Step Setup Guide
+## 🚀 Quick Start
 
-### 1. Clone the repository
+### 1. Environment Setup
 ```bash
-git clone <your-repository-url>
+# Clone the repository
+git clone https://github.com/<your-username>/student-placement-mlops.git
 cd student-placement-mlops
-```
 
-### 2. Install dependencies
-It's recommended to use a virtual environment:
-```bash
+# Create and activate virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 3. Generate Data
-Generate the initial synthetic dataset for the project:
+### 2. Run the ML Pipeline
 ```bash
+# Generate synthetic data
 python generate_data.py
-```
 
-### 4. Running the ML Pipeline & MLflow Tracking
-You can run the pipeline scripts sequentially to train the model. The training script will automatically log parameters, metrics, and the model to MLflow.
-
-```bash
+# Execute pipeline steps
 python src/data_ingestion.py
 python src/data_preprocessing.py
 python src/feature_engineering.py
@@ -73,69 +58,42 @@ python src/train_model.py
 python src/evaluate_model.py
 ```
 
-To view the MLflow UI:
+### 3. Track Experiments (MLflow)
+Launch the MLflow UI to compare runs:
 ```bash
 mlflow ui
 ```
-Then open `http://localhost:5000` in your browser.
 
-### 5. Using DVC for Dataset Versioning
-DVC (Data Version Control) tracks changes to your large data files.
-
-Initialize DVC (if not already done):
+### 4. Direct Local Launch
+Run both the API and UI simultaneously:
 ```bash
-dvc init
+# Terminal 1: FastAPI
+python -m uvicorn app.fastapi_app:app --host 0.0.0.0 --port 8000
+
+# Terminal 2: Streamlit
+python -m streamlit run app/streamlit_app.py --server.port 8501
 ```
 
-Track the dataset:
-```bash
-dvc add data/placement_data.csv
-```
+## 🐳 Dockerization
 
-Connect to Dagshub Remote (Replace `<url>` with your Dagshub DVC URL):
-```bash
-dvc remote add -d dagshub <url>
-dvc push
-```
-
-### 6. Running the Applications Locally
-
-**Run the FastAPI Prediction Service:**
-```bash
-uvicorn app.fastapi_app:app --host 0.0.0.0 --port 8000 --reload
-```
-You can test the API by going to `http://localhost:8000/docs`.
-
-**Run the Streamlit UI (in a separate terminal):**
-```bash
-streamlit run app/streamlit_app.py
-```
-This will open the web interface at `http://localhost:8501`.
-
-### 7. Building and Running with Docker
-
-Make sure Docker is installed and running on your system.
-
-Build the container:
-```bash
-docker build -t placement-mlops .
-```
-
-Run the container (exposes both API and UI):
-```bash
-docker run -p 8000:8000 -p 8501:8501 placement-mlops
-```
-Access the UI at `http://localhost:8501` and the API at `http://localhost:8000`.
-
-Alternatively, use Docker Compose:
+Build and run the entire stack with a single command:
 ```bash
 docker-compose up --build
 ```
+*   **UI**: http://localhost:8501
+*   **API**: http://localhost:8000/docs
 
-### 8. Deploying to Railway
-1. Push your code to GitHub.
-2. Sign up and log in to [Railway](https://railway.app/).
-3. Create a New Project -> Deploy from GitHub repo.
-4. Select `student-placement-mlops`.
-5. Railway will automatically detect the Dockerfile, build it, and deploy both the UI and API. 
-6. Generate a domain in Railway's Network settings to access your live applications.
+## 🛡️ CI/CD with GitHub Actions
+
+The provided `.github/workflows/ci-cd.yaml` automatically:
+1.  Sets up the Python environment.
+2.  Installs dependencies.
+3.  Runs the full training pipeline to verify code integrity.
+4.  Builds the Docker image.
+
+## 🌐 Deployment
+
+This project is configured for easy deployment on **Railway** or **Heroku**. Simply connect your GitHub repository and ensure the `Dockerfile` is detected.
+
+---
+Developed as a complete MLOps demonstration.
